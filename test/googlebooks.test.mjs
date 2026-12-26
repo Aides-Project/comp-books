@@ -36,3 +36,33 @@ test('shelf discovery reads metadata only and all other calls require a selectio
     }
   }
 })
+
+import publicPage from '../component/views/googlebooks.json' with {type:'json'}
+import shelvesPage from '../component/views/googlebookslibrary.json' with {type:'json'}
+
+test('editions need a user action, expose source links and never copy excerpts or local reviews', () => {
+  for (const [page,op] of [[publicPage,'search'],[shelvesPage,'volumes']]) {
+    assert.deepEqual(page.dataSources,[])
+    assert.equal(page.chat,undefined)
+    const results=page.layout.find(o=>o.type==='result' && o.action===op && o.itemsKey==='items')
+    for (const key of ['isbn10','isbn13','volume','authors','language','publishedDate','publisher','link']) {
+      assert(results.fields.includes(key))
+    }
+    assert.deepEqual(results.fields.filter(k=>['image','description','previewLink','review'].includes(k)),[])
+  }
+})
+
+test('both edits require review of the selected shelf, public warning and a separate receipt', () => {
+  const page=shelvesPage
+  const byId=id=>page.actions.find(a=>a.id===id)
+  assert.equal(page.configuration.properties.resource.format,'resource')
+  assert.deepEqual(byId('review').input,{resource:'$state.resource',volume:'$state.volume'})
+  const notice=page.layout.findIndex(o=>o.text==='@l10n:googlebookslibrary.notice')
+  for (const id of ['add','remove']) {
+    assert.deepEqual(byId(id).input,{...byId('review').input,shelf:'$result.shelf',
+      visibility:'$result.visibility',revision:'$result.revision'})
+    const buttons=page.layout.findIndex(o=>o.children?.some(b=>b.action===id))
+    const receipt=page.layout.findIndex(o=>o.type==='result' && o.action===id && o.fields.includes('membership'))
+    assert(notice>=0 && notice<buttons && buttons<receipt)
+  }
+})
