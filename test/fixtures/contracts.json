@@ -96,5 +96,151 @@
       "review": true
     },
     "expect": "deny"
+  },
+  {
+    "connector": "openlibrary",
+    "operation": "lookup",
+    "caller": "view",
+    "input": {
+      "mode": "title",
+      "query": "The illustrated orchard",
+      "language": "eng",
+      "publisher": "Orchard Press",
+      "page": "1"
+    },
+    "expect": "accept",
+    "output": {
+      "summary": [
+        {
+          "checked": "2026-01-01T00:00:00Z",
+          "status": "ok",
+          "page": 1,
+          "total": 1
+        }
+      ],
+      "items": [
+        {
+          "id": "OL123W",
+          "title": "The illustrated orchard",
+          "provider": "Open Library",
+          "work": "OL123W",
+          "edition": "OL125M",
+          "link": "https://openlibrary.org/works/OL123W"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "openlibrary",
+    "operation": "lookup",
+    "caller": "view",
+    "input": {
+      "mode": "editions",
+      "query": "OL123W",
+      "page": "2"
+    },
+    "expect": "accept",
+    "output": {
+      "summary": [
+        {
+          "checked": "2026-01-01T00:00:00Z",
+          "status": "ok",
+          "page": 2
+        }
+      ],
+      "items": [
+        {
+          "id": "OL125M",
+          "title": "The illustrated orchard",
+          "provider": "Open Library",
+          "work": "OL123W",
+          "edition": "OL125M",
+          "editionName": "Second edition",
+          "link": "https://openlibrary.org/books/OL125M",
+          "language": "eng"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "openlibrary",
+    "operation": "lookup",
+    "caller": "view",
+    "input": {
+      "mode": "edition",
+      "query": "OL125M"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "openlibrary",
+    "operation": "lookup",
+    "caller": "view",
+    "input": {
+      "mode": "isbn",
+      "query": "0-306-40615-2"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "openlibrary",
+    "operation": "lookup",
+    "caller": "view",
+    "input": {
+      "mode": "author",
+      "query": "Sample"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "openlibrary",
+    "operation": "lookup",
+    "caller": "agent",
+    "input": {
+      "mode": "title",
+      "query": "Sample"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "openlibrary",
+    "operation": "lookup",
+    "caller": "widget",
+    "input": {
+      "mode": "title",
+      "query": "Sample"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "openlibrary",
+    "operation": "lookup",
+    "caller": "view",
+    "input": {
+      "mode": "title",
+      "query": "Sample",
+      "url": "https://invalid.example"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "openlibrary",
+    "operation": "lookup",
+    "caller": "view",
+    "input": {
+      "mode": "fulltext",
+      "query": "Sample"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "openlibrary",
+    "operation": "lookup",
+    "caller": "view",
+    "input": {
+      "mode": "title",
+      "query": ""
+    },
+    "expect": "deny"
   }
 ]

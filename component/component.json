@@ -12,6 +12,11 @@
       "id": "shelf",
       "name": "Local shelf",
       "entry": "connector/shelf.json"
+    },
+    {
+      "id": "openlibrary",
+      "name": "Open Library",
+      "entry": "connector/openlibrary.json"
     }
   ],
   "views": [
@@ -21,6 +26,14 @@
       "entry": "views/shelf.json",
       "requires": [
         "connector:shelf"
+      ]
+    },
+    {
+      "id": "openlibrary",
+      "name": "Open Library",
+      "entry": "views/openlibrary.json",
+      "requires": [
+        "connector:openlibrary"
       ]
     }
   ],
