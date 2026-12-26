@@ -1,16 +1,47 @@
 {
   "schemaVersion": 1,
   "id": "books",
-  "name": "books",
+  "name": "Books",
   "version": "1.0.0",
-  "minAidesVersion": "0.5.0",
-  "description": "Look up book editions by ISBN and organize a reading shelf.",
+  "minAidesVersion": "0.8.3",
+  "description": "Find editions, keep a personal shelf and plan what to read next.",
   "license": "MIT",
+  "icon": "book",
+  "connectors": [
+    {
+      "id": "shelf",
+      "name": "Local shelf",
+      "entry": "connector/shelf.json"
+    }
+  ],
+  "views": [
+    {
+      "id": "shelf",
+      "name": "Local shelf",
+      "entry": "views/shelf.json",
+      "requires": [
+        "connector:shelf"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "current",
+      "name": "Now reading",
+      "entry": "widgets/current.json",
+      "requires": [
+        "connector:shelf"
+      ]
+    }
+  ],
   "skills": [
     {
-      "id": "example",
-      "name": "Edit prose",
-      "entry": "skills/example/SKILL.md"
+      "id": "plan",
+      "name": "Plan my reading",
+      "entry": "skills/plan/SKILL.md",
+      "requires": [
+        "connector:shelf"
+      ]
     }
   ]
 }

@@ -1,0 +1,100 @@
+[
+  {
+    "connector": "shelf",
+    "operation": "browse",
+    "caller": "view",
+    "input": {
+      "field": "title",
+      "stage": "all",
+      "search": "",
+      "page": 1
+    },
+    "output": {
+      "revision": 0,
+      "items": [],
+      "total": 0,
+      "page": 1,
+      "pages": 1
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "shelf",
+    "operation": "plan",
+    "caller": "agent",
+    "input": {
+      "days": 7
+    },
+    "output": {
+      "days": 7,
+      "total": 0,
+      "revision": 0,
+      "offset": 0,
+      "more": false,
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "shelf",
+    "operation": "current",
+    "caller": "widget",
+    "input": {},
+    "output": {
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "shelf",
+    "operation": "plan",
+    "caller": "agent",
+    "input": {
+      "days": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "shelf",
+    "operation": "browse",
+    "caller": "agent",
+    "input": {
+      "field": "title",
+      "stage": "all",
+      "search": "",
+      "page": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "shelf",
+    "operation": "commit",
+    "caller": "widget",
+    "input": {
+      "revision": 1,
+      "records": []
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "shelf",
+    "operation": "delete",
+    "caller": "agent",
+    "input": {
+      "revision": 1,
+      "id": "a",
+      "version": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "shelf",
+    "operation": "plan",
+    "caller": "agent",
+    "input": {
+      "days": 7,
+      "review": true
+    },
+    "expect": "deny"
+  }
+]
