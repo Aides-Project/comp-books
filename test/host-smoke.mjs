@@ -1,4 +1,4 @@
-// Run explicitly with the candidate CLI and debug server. Only disposable loopback
+// Run explicitly with the pinned CLI and debug server. Only disposable loopback
 // storage is used. No account, directory binding, device data or remote service.
 import assert from 'node:assert/strict'
 import {randomUUID} from 'node:crypto'

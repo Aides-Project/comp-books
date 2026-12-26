@@ -48,7 +48,7 @@ Open Library 用于用户主动查询公开书目。同一主机每秒至多发�
 
 ## 开发 {#development}
 
-在公开审核完成前保留[工作流固定版本](https://github.com/Aides-Project/components/tree/fb38dca1f923a86fb6eb452a2a873de701b58a26)。用 Node 24.12 或更新版本，将 AIDES_COMPONENT_CLI 指向候选工具 cli/index.mts 的绝对路径，将 AIDES_DEBUG_SERVER 指向兼容调试程序。按[英文开发步骤](README.md#development)检查文档、测试、打包并在隔离工作区验证。按[预览说明](test/fixtures/README.md)检查两种语言。
+使用 Node.js 24.12 或更高版本。将 AIDES_COMPONENT_CLI 设为[固定版本工具](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020)中 cli/index.mts 的绝对路径，CLI 和 SDK 使用同一版本。按[英文开发步骤](README.md#development)检查文档、测试、打包并在隔离工作区验证。将 AIDES_DEBUG_SERVER 指向兼容调试程序。按[预览说明](test/fixtures/README.md)检查两种语言。
 
 ## 贡献 {#contributing}
 
