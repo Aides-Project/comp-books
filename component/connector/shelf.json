@@ -1,0 +1,1207 @@
+{
+  "datasets": [
+    {
+      "id": "shelf",
+      "name": "Local reading shelf",
+      "version": 1,
+      "collections": [
+        {
+          "id": "books",
+          "unique": [
+            "id",
+            "key"
+          ],
+          "schema": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 140
+              },
+              "author": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 120
+              },
+              "language": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 24
+              },
+              "edition": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 60
+              },
+              "publisher": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 120
+              },
+              "published": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 32
+              },
+              "isbn": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 13
+              },
+              "pages": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100000
+              },
+              "progress": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "rating": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              },
+              "review": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 500
+              },
+              "key": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 72
+              },
+              "aliases": {
+                "type": "string",
+                "minLength": 0,
+                "maxLength": 24
+              },
+              "updated": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            "required": [
+              "id",
+              "title",
+              "author",
+              "language",
+              "edition",
+              "publisher",
+              "published",
+              "isbn",
+              "pages",
+              "progress",
+              "rating",
+              "review",
+              "key",
+              "aliases",
+              "updated"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "id": "books",
+      "name": "Read selected editions",
+      "execution": {
+        "adapter": "storage",
+        "slot": "shelf",
+        "collection": "books",
+        "action": "list"
+      },
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "filter": {
+            "type": "object"
+          },
+          "where": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "maxItems": 16
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "maxItems": 32
+          },
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "maxItems": 1
+          },
+          "sort": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "descending": {
+            "type": "boolean"
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          }
+        },
+        "required": []
+      },
+      "output": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "partial": {
+            "type": "boolean"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "maxItems": 10
+          }
+        },
+        "required": [
+          "revision",
+          "total",
+          "partial",
+          "items"
+        ]
+      },
+      "availability": [
+        "script"
+      ],
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "id": "browse",
+      "name": "Filter my shelf",
+      "execution": {
+        "adapter": "javascript",
+        "script": "connector/scripts/browse.js",
+        "reads": [
+          "books"
+        ]
+      },
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "field": {
+            "type": "string",
+            "enum": [
+              "title",
+              "author",
+              "language",
+              "edition",
+              "publisher",
+              "published",
+              "aliases"
+            ]
+          },
+          "stage": {
+            "type": "string",
+            "enum": [
+              "all",
+              "later",
+              "reading",
+              "finished"
+            ]
+          },
+          "search": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 140
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000
+          }
+        },
+        "required": [
+          "field",
+          "stage",
+          "search",
+          "page"
+        ]
+      },
+      "output": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 140
+                },
+                "author": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 120
+                },
+                "language": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 24
+                },
+                "edition": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 60
+                },
+                "publisher": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 120
+                },
+                "published": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 32
+                },
+                "isbn": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 13
+                },
+                "pages": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000
+                },
+                "progress": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "rating": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 5
+                },
+                "review": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 500
+                },
+                "key": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 72
+                },
+                "aliases": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 24
+                },
+                "updated": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "version": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "author",
+                "language",
+                "edition",
+                "publisher",
+                "published",
+                "isbn",
+                "pages",
+                "progress",
+                "rating",
+                "review",
+                "key",
+                "aliases",
+                "updated",
+                "version"
+              ]
+            },
+            "maxItems": 10
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "pages": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "items",
+          "revision",
+          "total",
+          "page",
+          "pages"
+        ]
+      },
+      "availability": [
+        "view"
+      ],
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "id": "review",
+      "name": "Review an edition",
+      "execution": {
+        "adapter": "javascript",
+        "script": "connector/scripts/review.js",
+        "reads": [
+          "books"
+        ]
+      },
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 140
+          },
+          "author": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 120
+          },
+          "language": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 24
+          },
+          "edition": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 60
+          },
+          "publisher": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 120
+          },
+          "published": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 32
+          },
+          "isbn": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 32
+          },
+          "pages": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000
+          },
+          "progress": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "rating": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 5
+          },
+          "review": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 500
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "create",
+              "update"
+            ]
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "author",
+          "language",
+          "edition",
+          "publisher",
+          "published",
+          "isbn",
+          "pages",
+          "progress",
+          "rating",
+          "review",
+          "revision",
+          "mode"
+        ]
+      },
+      "output": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "records": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 140
+                },
+                "author": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 120
+                },
+                "language": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 24
+                },
+                "edition": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 60
+                },
+                "publisher": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 120
+                },
+                "published": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 32
+                },
+                "isbn": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 13
+                },
+                "pages": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000
+                },
+                "progress": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "rating": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 5
+                },
+                "review": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 500
+                },
+                "key": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 72
+                },
+                "aliases": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 24
+                },
+                "updated": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "author",
+                "language",
+                "edition",
+                "publisher",
+                "published",
+                "isbn",
+                "pages",
+                "progress",
+                "rating",
+                "review",
+                "key",
+                "aliases",
+                "updated"
+              ]
+            },
+            "maxItems": 1
+          },
+          "edits": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 140
+                },
+                "author": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 120
+                },
+                "language": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 24
+                },
+                "edition": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 60
+                },
+                "publisher": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 120
+                },
+                "published": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 32
+                },
+                "isbn": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 13
+                },
+                "pages": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000
+                },
+                "progress": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "rating": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 5
+                },
+                "review": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 500
+                },
+                "key": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 72
+                },
+                "aliases": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 24
+                },
+                "updated": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "version": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "author",
+                "language",
+                "edition",
+                "publisher",
+                "published",
+                "isbn",
+                "pages",
+                "progress",
+                "rating",
+                "review",
+                "key",
+                "aliases",
+                "updated",
+                "version"
+              ]
+            },
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "revision"
+        ]
+      },
+      "availability": [
+        "view"
+      ],
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "id": "commit",
+      "name": "Save this edition and my review",
+      "execution": {
+        "adapter": "storage",
+        "slot": "shelf",
+        "collection": "books",
+        "action": "commit"
+      },
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "records": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 140
+                },
+                "author": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 120
+                },
+                "language": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 24
+                },
+                "edition": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 60
+                },
+                "publisher": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 120
+                },
+                "published": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 32
+                },
+                "isbn": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 13
+                },
+                "pages": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100000
+                },
+                "progress": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "rating": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 5
+                },
+                "review": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 500
+                },
+                "key": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 72
+                },
+                "aliases": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 24
+                },
+                "updated": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "version": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "author",
+                "language",
+                "edition",
+                "publisher",
+                "published",
+                "isbn",
+                "pages",
+                "progress",
+                "rating",
+                "review",
+                "key",
+                "aliases",
+                "updated"
+              ]
+            },
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "revision",
+          "records"
+        ]
+      },
+      "output": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "changed": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "required": [
+          "revision",
+          "changed"
+        ]
+      },
+      "availability": [
+        "view"
+      ],
+      "effects": [
+        "create",
+        "update"
+      ],
+      "verification": {
+        "revision": "revision",
+        "changed": "changed"
+      }
+    },
+    {
+      "id": "delete",
+      "name": "Delete this local edition and review",
+      "execution": {
+        "adapter": "storage",
+        "slot": "shelf",
+        "collection": "books",
+        "action": "delete"
+      },
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "revision",
+          "id",
+          "version"
+        ]
+      },
+      "output": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "changed": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "required": [
+          "revision",
+          "changed"
+        ]
+      },
+      "availability": [
+        "view"
+      ],
+      "effects": [
+        "delete"
+      ],
+      "verification": {
+        "revision": "revision",
+        "changed": "changed"
+      }
+    },
+    {
+      "id": "current",
+      "name": "Show recent progress",
+      "execution": {
+        "adapter": "javascript",
+        "script": "connector/scripts/current.js",
+        "reads": [
+          "books"
+        ]
+      },
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "required": []
+      },
+      "output": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 140
+                },
+                "language": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 24
+                },
+                "progress": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "updated": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "required": [
+                "title",
+                "language",
+                "progress",
+                "updated"
+              ]
+            },
+            "maxItems": 3
+          }
+        },
+        "required": [
+          "items"
+        ]
+      },
+      "availability": [
+        "widget"
+      ],
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "id": "plan",
+      "name": "Estimate reading pace",
+      "execution": {
+        "adapter": "javascript",
+        "script": "connector/scripts/plan.js",
+        "reads": [
+          "books"
+        ]
+      },
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "days": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 365
+          },
+          "title": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 140
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "days"
+        ]
+      },
+      "output": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "days": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 365
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "more": {
+            "type": "boolean"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 140
+                },
+                "language": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 24
+                },
+                "edition": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 60
+                },
+                "isbn": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 13
+                },
+                "progress": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "updated": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "remaining": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                },
+                "pagesLeft": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100000
+                },
+                "dailyPages": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100000
+                }
+              },
+              "required": [
+                "title",
+                "language",
+                "edition",
+                "isbn",
+                "progress",
+                "updated",
+                "remaining"
+              ]
+            },
+            "maxItems": 4
+          }
+        },
+        "required": [
+          "days",
+          "revision",
+          "total",
+          "offset",
+          "more",
+          "items"
+        ]
+      },
+      "availability": [
+        "agent"
+      ],
+      "effects": [
+        "read"
+      ],
+      "aliases": [
+        "Reading plan",
+        "阅读计划"
+      ],
+      "description": "Read up to four unfinished editions, with remaining percentages and estimated daily pages when page counts are known. For the next page keep title, days and revision and advance offset by the number returned."
+    }
+  ]
+}
