@@ -31,3 +31,27 @@ test('Separate work and edition metadata, without book content, covers or previe
     'link','provider','published','publisher','title','updated','work'
   ])
 })
+
+test('Open Library starts idle and binds only explicit lookups to reviewed fields', async () => {
+  const {default: view} = await import('../component/views/openlibrary.json', {with:{type:'json'}})
+  assert.deepEqual(view.dataSources, [])
+  assert.equal(view.actions.length, 1)
+  const [action] = view.actions
+  assert.equal(action.operation, lookup.id)
+  assert.deepEqual(action.input, Object.fromEntries(Object.keys(lookup.input.properties).map(k => [k, '$state.'+k])))
+  const picker = view.layout.find(x => x.id === 'mode')
+  assert.deepEqual(picker.options, lookup.input.properties.mode.enum)
+  assert.equal(view.layout.find(x => x.type === 'button').action, action.id)
+  for (const key of ['items','summary']) {
+    const block = view.layout.find(x => x.itemsKey === key)
+    assert.equal(block.action, action.id)
+    const projected = lookup.output.properties[key].items.properties
+    for (const field of block.fields) {
+      assert(Object.hasOwn(projected, field))
+      assert.equal(block.columns[field].label, '@l10n:openlibrary.' + field)
+    }
+    if (key === 'items') {
+      for (const field of ['work','edition','editionName','isbn','language','link']) assert(block.fields.includes(field))
+    }
+  }
+})
