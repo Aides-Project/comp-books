@@ -1,0 +1,172 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.googlebookslibrary.name",
+  "accessibility": "@l10n:googlebookslibrary.help",
+  "emptyState": "@l10n:googlebookslibrary.empty",
+  "errorState": "@l10n:googlebookslibrary.error",
+  "configuration": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {"resource":{"type":"string","format":"resource","title":"@l10n:googlebooks.field.id"}},
+    "required": ["resource"]
+  },
+  "state": {"start":"0","volume":""},
+  "dataSources": [],
+  "actions": [
+    {"id":"shelves","operation":"shelves","name":"@l10n:googlebookslibrary.shelves","input":{}},
+    {
+      "id": "volumes",
+      "operation": "volumes",
+      "name": "@l10n:googlebookslibrary.volumes",
+      "input": {"resource":"$state.resource","start":"$state.start"}
+    },
+    {
+      "id": "review",
+      "operation": "review",
+      "name": "@l10n:googlebookslibrary.review",
+      "input": {"resource":"$state.resource","volume":"$state.volume"}
+    },
+    {
+      "id": "add",
+      "operation": "add",
+      "name": "@l10n:googlebookslibrary.add",
+      "input": {
+        "resource": "$state.resource",
+        "volume": "$state.volume",
+        "shelf": "$result.shelf",
+        "visibility": "$result.visibility",
+        "revision": "$result.revision"
+      }
+    },
+    {
+      "id": "remove",
+      "operation": "remove",
+      "name": "@l10n:googlebookslibrary.remove",
+      "input": {
+        "resource": "$state.resource",
+        "volume": "$state.volume",
+        "shelf": "$result.shelf",
+        "visibility": "$result.visibility",
+        "revision": "$result.revision"
+      }
+    }
+  ],
+  "layout": [
+    {"type":"binding","title":"@l10n:connector.googlebookslibrary.name"},
+    {"type":"text","text":"@l10n:googlebookslibrary.help"},
+    {"type":"button","action":"shelves","title":"@l10n:googlebookslibrary.shelves"},
+    {
+      "type": "result",
+      "action": "shelves",
+      "itemsKey": "items",
+      "fields": ["shelf","id","visibility","mode","count","updated","volumesLastUpdated"],
+      "columns": {
+        "shelf": {"label":"@l10n:googlebooks.field.shelf"},
+        "id": {"label":"@l10n:googlebooks.field.id"},
+        "visibility": {"label":"@l10n:googlebooks.field.visibility"},
+        "mode": {"label":"@l10n:googlebooks.field.mode"},
+        "count": {"label":"@l10n:googlebooks.field.count"},
+        "updated": {"label":"@l10n:googlebooks.field.updated"},
+        "volumesLastUpdated": {"label":"@l10n:googlebooks.field.volumesLastUpdated"}
+      }
+    },
+    {"type":"input","id":"start","title":"@l10n:googlebooks.offset"},
+    {"type":"button","action":"volumes","title":"@l10n:googlebookslibrary.volumes"},
+    {
+      "type": "result",
+      "action": "volumes",
+      "itemsKey": "summary",
+      "fields": ["start","total","checked"],
+      "columns": {
+        "start": {"label":"@l10n:googlebooks.field.start"},
+        "total": {"label":"@l10n:googlebooks.field.total"},
+        "checked": {"label":"@l10n:googlebooks.field.checked","format":"dateTime","timeZone":"local"}
+      }
+    },
+    {
+      "type": "result",
+      "action": "volumes",
+      "itemsKey": "items",
+      "title": "@l10n:googlebookslibrary.current",
+      "fields": [
+        "title",
+        "subtitle",
+        "authors",
+        "publisher",
+        "publishedDate",
+        "language",
+        "isbn10",
+        "isbn13",
+        "volume",
+        "country",
+        "link"
+      ],
+      "columns": {
+        "title": {"label":"@l10n:googlebooks.field.title"},
+        "subtitle": {"label":"@l10n:googlebooks.field.subtitle"},
+        "authors": {"label":"@l10n:googlebooks.field.authors"},
+        "publisher": {"label":"@l10n:googlebooks.field.publisher"},
+        "publishedDate": {"label":"@l10n:googlebooks.field.publishedDate"},
+        "language": {"label":"@l10n:googlebooks.field.language"},
+        "isbn10": {"label":"@l10n:googlebooks.field.isbn10"},
+        "isbn13": {"label":"@l10n:googlebooks.field.isbn13"},
+        "volume": {"label":"@l10n:googlebooks.field.volume"},
+        "country": {"label":"@l10n:googlebooks.field.country"},
+        "link": {"label":"@l10n:googlebooks.field.link"}
+      }
+    },
+    {"type":"text","text":"@l10n:googlebookslibrary.note"},
+    {"type":"input","id":"volume","title":"@l10n:googlebookslibrary.volume"},
+    {"type":"button","action":"review","title":"@l10n:googlebookslibrary.review"},
+    {
+      "type": "result",
+      "action": "review",
+      "itemsKey": "items",
+      "fields": ["id","shelf","visibility","volume","membership"],
+      "columns": {
+        "id": {"label":"@l10n:googlebooks.field.id"},
+        "shelf": {"label":"@l10n:googlebooks.field.shelf"},
+        "visibility": {"label":"@l10n:googlebooks.field.visibility"},
+        "volume": {"label":"@l10n:googlebooks.field.volume"},
+        "membership": {"label":"@l10n:googlebooks.field.membership"}
+      }
+    },
+    {"type":"text","text":"@l10n:googlebookslibrary.membershipHelp"},
+    {"type":"text","text":"@l10n:googlebookslibrary.notice"},
+    {
+      "type": "row",
+      "children": [
+        {"type":"button","action":"add","title":"@l10n:googlebookslibrary.add"},
+        {"type":"button","action":"remove","title":"@l10n:googlebookslibrary.remove"}
+      ]
+    },
+    {
+      "type": "result",
+      "action": "add",
+      "itemsKey": "items",
+      "title": "@l10n:googlebookslibrary.receipt",
+      "fields": ["id","shelf","visibility","volume","membership"],
+      "columns": {
+        "id": {"label":"@l10n:googlebooks.field.id"},
+        "shelf": {"label":"@l10n:googlebooks.field.shelf"},
+        "visibility": {"label":"@l10n:googlebooks.field.visibility"},
+        "volume": {"label":"@l10n:googlebooks.field.volume"},
+        "membership": {"label":"@l10n:googlebooks.field.membership"}
+      }
+    },
+    {
+      "type": "result",
+      "action": "remove",
+      "itemsKey": "items",
+      "title": "@l10n:googlebookslibrary.receipt",
+      "fields": ["id","shelf","visibility","volume","membership"],
+      "columns": {
+        "id": {"label":"@l10n:googlebooks.field.id"},
+        "shelf": {"label":"@l10n:googlebooks.field.shelf"},
+        "visibility": {"label":"@l10n:googlebooks.field.visibility"},
+        "volume": {"label":"@l10n:googlebooks.field.volume"},
+        "membership": {"label":"@l10n:googlebooks.field.membership"}
+      }
+    }
+  ]
+}

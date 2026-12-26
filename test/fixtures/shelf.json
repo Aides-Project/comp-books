@@ -1,0 +1,46 @@
+{
+  "rows": {
+    "revision": 3,
+    "page": 1,
+    "pages": 1,
+    "total": 2,
+    "items": [
+      {
+        "id": "1A3B4421-4004-4677-A024-F1DBB8F96354",
+        "title": "The lantern",
+        "language": "English",
+        "edition": "Second",
+        "progress": 45,
+        "pages": 184,
+        "author": "Sample",
+        "publisher": "Sample Editions",
+        "published": "2001",
+        "isbn": "9780306406157",
+        "aliases": "9780306406157 0306406152",
+        "key": "9780306406157",
+        "review": "Revisit chapter three.",
+        "rating": 4,
+        "updated": "2026-12-25T10:23:00Z",
+        "version": 2
+      },
+      {
+        "id": "DD76961F-AE78-40BE-A4F5-15E16AD700DE",
+        "title": "The lantern",
+        "language": "中文",
+        "edition": "中文译本",
+        "progress": 0,
+        "pages": 0,
+        "author": "Sample",
+        "publisher": "Sample Editions",
+        "published": "2001",
+        "isbn": "",
+        "aliases": "",
+        "key": "manual-DD76961F-AE78-40BE-A4F5-15E16AD700DE",
+        "review": "",
+        "rating": 0,
+        "updated": "2026-12-25T10:23:00Z",
+        "version": 1
+      }
+    ]
+  }
+}
