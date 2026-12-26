@@ -1,0 +1,271 @@
+{
+  "connections": [{"id":"googlebookslibrary","origin":"https://books.googleapis.com"}],
+  "resources": [{"id":"shelf","type":"resource"}],
+  "operations": [
+    {
+      "id": "shelves",
+      "name": "List my shelves",
+      "aliases": ["列出我的书架"],
+      "connection": "googlebookslibrary",
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {"id":"googlebookslibrary"}
+      },
+      "effects": ["read","outbound"],
+      "availability": ["view"],
+      "input": {"type":"object","additionalProperties":false,"properties":{}},
+      "output": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "id": {"type":"string","minLength":1,"maxLength":10},
+                "shelf": {"type":"string","minLength":1,"maxLength":512},
+                "visibility": {"type":"string","enum":["PUBLIC","PRIVATE"]},
+                "count": {"type":"integer","minimum":0},
+                "mode": {"type":"string","enum":["review","readOnly"]},
+                "updated": {"type":"string","minLength":1,"maxLength":64},
+                "volumesLastUpdated": {"type":"string","minLength":1,"maxLength":64}
+              },
+              "required": ["id","shelf","visibility","count","mode"]
+            },
+            "maxItems": 100
+          }
+        },
+        "required": ["items"]
+      }
+    },
+    {
+      "id": "volumes",
+      "name": "Browse this shelf",
+      "aliases": ["查看已选书架"],
+      "connection": "googlebookslibrary",
+      "resources": ["shelf"],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {"id":"googlebookslibrary"}
+      },
+      "effects": ["read","outbound"],
+      "availability": ["view"],
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "resource": {"type":"string","minLength":1,"maxLength":10,"format":"resource"},
+          "start": {"type":"string","minLength":1,"maxLength":6}
+        },
+        "required": ["resource"]
+      },
+      "output": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "start": {"type":"integer","minimum":0},
+                "total": {"type":"integer","minimum":0},
+                "checked": {"type":"string","format":"date-time"}
+              },
+              "required": ["start","total","checked"]
+            },
+            "maxItems": 1
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "volume": {"type":"string","minLength":1,"maxLength":64},
+                "title": {"type":"string","minLength":1,"maxLength":4096},
+                "subtitle": {"type":"string","minLength":1,"maxLength":4096},
+                "authors": {"type":"string","minLength":1,"maxLength":4096},
+                "language": {"type":"string","minLength":1,"maxLength":64},
+                "publisher": {"type":"string","minLength":1,"maxLength":4096},
+                "publishedDate": {"type":"string","minLength":1,"maxLength":128},
+                "isbn10": {"type":"string","minLength":10,"maxLength":10},
+                "isbn13": {"type":"string","minLength":13,"maxLength":13},
+                "country": {"type":"string","minLength":2,"maxLength":2},
+                "link": {"type":"string","minLength":1,"maxLength":128}
+              },
+              "required": ["volume","title","link"]
+            },
+            "maxItems": 10
+          }
+        },
+        "required": ["summary","items"]
+      }
+    },
+    {
+      "id": "review",
+      "name": "Check volume and visibility",
+      "aliases": ["核对卷册与公开范围"],
+      "connection": "googlebookslibrary",
+      "resources": ["shelf"],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {"id":"googlebookslibrary"}
+      },
+      "effects": ["read","outbound"],
+      "availability": ["view"],
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "resource": {"type":"string","minLength":1,"maxLength":10,"format":"resource"},
+          "volume": {"type":"string","minLength":1,"maxLength":64}
+        },
+        "required": ["resource","volume"]
+      },
+      "output": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type":"string","minLength":1,"maxLength":10},
+          "shelf": {"type":"string","minLength":1,"maxLength":512},
+          "visibility": {"type":"string","enum":["PUBLIC","PRIVATE"]},
+          "volume": {"type":"string","minLength":1,"maxLength":64},
+          "membership": {"type":"string","enum":["present","absent"]},
+          "revision": {"type":"string","minLength":64,"maxLength":64},
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "id": {"type":"string","minLength":1,"maxLength":10},
+                "shelf": {"type":"string","minLength":1,"maxLength":512},
+                "visibility": {"type":"string","enum":["PUBLIC","PRIVATE"]},
+                "volume": {"type":"string","minLength":1,"maxLength":64},
+                "membership": {"type":"string","enum":["present","absent"]}
+              },
+              "required": ["id","shelf","visibility","volume","membership"]
+            },
+            "maxItems": 1
+          }
+        },
+        "required": ["id","shelf","visibility","volume","membership","revision","items"]
+      }
+    },
+    {
+      "id": "add",
+      "name": "Add to shelf",
+      "aliases": ["加入书架"],
+      "connection": "googlebookslibrary",
+      "resources": ["shelf"],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "update",
+        "profile": {"id":"googlebookslibrary"}
+      },
+      "effects": ["update","outbound"],
+      "availability": ["view"],
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "resource": {"type":"string","minLength":1,"maxLength":10,"format":"resource"},
+          "volume": {"type":"string","minLength":1,"maxLength":64},
+          "visibility": {"type":"string","enum":["PUBLIC","PRIVATE"]},
+          "shelf": {"type":"string","minLength":1,"maxLength":512},
+          "revision": {"type":"string","minLength":64,"maxLength":64}
+        },
+        "required": ["resource","volume","visibility","shelf","revision"]
+      },
+      "output": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "id": {"type":"string","minLength":1,"maxLength":10},
+                "shelf": {"type":"string","minLength":1,"maxLength":512},
+                "visibility": {"type":"string","enum":["PUBLIC","PRIVATE"]},
+                "volume": {"type":"string","minLength":1,"maxLength":64},
+                "membership": {"type":"string","enum":["present","absent"]}
+              },
+              "required": ["id","shelf","visibility","volume","membership"]
+            },
+            "maxItems": 1
+          }
+        },
+        "required": ["items"]
+      }
+    },
+    {
+      "id": "remove",
+      "name": "Remove from shelf",
+      "aliases": ["从书架移出"],
+      "connection": "googlebookslibrary",
+      "resources": ["shelf"],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "update",
+        "profile": {"id":"googlebookslibrary"}
+      },
+      "effects": ["update","outbound"],
+      "availability": ["view"],
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "resource": {"type":"string","minLength":1,"maxLength":10,"format":"resource"},
+          "volume": {"type":"string","minLength":1,"maxLength":64},
+          "visibility": {"type":"string","enum":["PUBLIC","PRIVATE"]},
+          "shelf": {"type":"string","minLength":1,"maxLength":512},
+          "revision": {"type":"string","minLength":64,"maxLength":64}
+        },
+        "required": ["resource","volume","visibility","shelf","revision"]
+      },
+      "output": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "id": {"type":"string","minLength":1,"maxLength":10},
+                "shelf": {"type":"string","minLength":1,"maxLength":512},
+                "visibility": {"type":"string","enum":["PUBLIC","PRIVATE"]},
+                "volume": {"type":"string","minLength":1,"maxLength":64},
+                "membership": {"type":"string","enum":["present","absent"]}
+              },
+              "required": ["id","shelf","visibility","volume","membership"]
+            },
+            "maxItems": 1
+          }
+        },
+        "required": ["items"]
+      }
+    }
+  ]
+}
