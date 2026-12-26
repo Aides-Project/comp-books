@@ -242,5 +242,366 @@
       "query": ""
     },
     "expect": "deny"
+  },
+  {
+    "connector": "googlebooks",
+    "operation": "search",
+    "input": {
+      "query": "inauthor:sample",
+      "language": "en",
+      "start": "0"
+    },
+    "caller": "view",
+    "output": {
+      "items": [
+        {
+          "volume": "sample",
+          "title": "Sample",
+          "link": "https://books.google.com/books?id=sample"
+        }
+      ],
+      "summary": [
+        {
+          "start": 0,
+          "total": 1,
+          "checked": "2026-12-20T16:00:00Z"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "googlebooks",
+    "operation": "search",
+    "input": {
+      "query": "inauthor:sample",
+      "language": "en",
+      "start": "0"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "googlebooks",
+    "operation": "search",
+    "input": {
+      "query": "inauthor:sample",
+      "language": "en",
+      "start": "0"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "googlebooks",
+    "operation": "search",
+    "input": {
+      "query": "inauthor:sample",
+      "language": "en",
+      "start": "0",
+      "key": "synthetic"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "googlebookslibrary",
+    "operation": "shelves",
+    "input": {},
+    "caller": "view",
+    "output": {
+      "items": [
+        {
+          "id": "2",
+          "shelf": "To Read",
+          "visibility": "PUBLIC",
+          "count": 0,
+          "mode": "review"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "googlebookslibrary",
+    "operation": "shelves",
+    "input": {},
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "googlebookslibrary",
+    "operation": "shelves",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "googlebookslibrary",
+    "operation": "shelves",
+    "input": {
+      "key": "synthetic"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "googlebookslibrary",
+    "operation": "volumes",
+    "input": {
+      "resource": "2"
+    },
+    "caller": "view",
+    "output": {
+      "items": [
+        {
+          "volume": "sample",
+          "title": "Sample",
+          "link": "https://books.google.com/books?id=sample"
+        }
+      ],
+      "summary": [
+        {
+          "start": 0,
+          "total": 1,
+          "checked": "2026-12-20T16:00:00Z"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "googlebookslibrary",
+    "operation": "volumes",
+    "input": {
+      "resource": "2"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "googlebookslibrary",
+    "operation": "volumes",
+    "input": {
+      "resource": "2"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "googlebookslibrary",
+    "operation": "volumes",
+    "input": {
+      "resource": "2",
+      "key": "synthetic"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "googlebookslibrary",
+    "operation": "review",
+    "input": {
+      "resource": "2",
+      "volume": "sample"
+    },
+    "caller": "view",
+    "output": {
+      "id": "2",
+      "shelf": "To Read",
+      "visibility": "PUBLIC",
+      "volume": "sample",
+      "membership": "absent",
+      "items": [
+        {
+          "id": "2",
+          "shelf": "To Read",
+          "visibility": "PUBLIC",
+          "volume": "sample",
+          "membership": "absent"
+        }
+      ],
+      "revision": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "googlebookslibrary",
+    "operation": "review",
+    "input": {
+      "resource": "2",
+      "volume": "sample"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "googlebookslibrary",
+    "operation": "review",
+    "input": {
+      "resource": "2",
+      "volume": "sample"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "googlebookslibrary",
+    "operation": "review",
+    "input": {
+      "resource": "2",
+      "volume": "sample",
+      "key": "synthetic"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "googlebookslibrary",
+    "operation": "add",
+    "input": {
+      "resource": "2",
+      "volume": "sample",
+      "visibility": "PUBLIC",
+      "shelf": "To Read",
+      "revision": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    "caller": "view",
+    "output": {
+      "items": [
+        {
+          "id": "2",
+          "shelf": "To Read",
+          "visibility": "PUBLIC",
+          "volume": "sample",
+          "membership": "present"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "googlebookslibrary",
+    "operation": "add",
+    "input": {
+      "resource": "2",
+      "volume": "sample",
+      "visibility": "PUBLIC",
+      "shelf": "To Read",
+      "revision": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "googlebookslibrary",
+    "operation": "add",
+    "input": {
+      "resource": "2",
+      "volume": "sample",
+      "visibility": "PUBLIC",
+      "shelf": "To Read",
+      "revision": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "googlebookslibrary",
+    "operation": "add",
+    "input": {
+      "resource": "2",
+      "volume": "sample",
+      "visibility": "PUBLIC",
+      "shelf": "To Read",
+      "revision": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "key": "synthetic"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "googlebookslibrary",
+    "operation": "add",
+    "input": {
+      "resource": "2",
+      "volume": "sample"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "googlebookslibrary",
+    "operation": "remove",
+    "input": {
+      "resource": "2",
+      "volume": "sample",
+      "visibility": "PUBLIC",
+      "shelf": "To Read",
+      "revision": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    "caller": "view",
+    "output": {
+      "items": [
+        {
+          "id": "2",
+          "shelf": "To Read",
+          "visibility": "PUBLIC",
+          "volume": "sample",
+          "membership": "absent"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "googlebookslibrary",
+    "operation": "remove",
+    "input": {
+      "resource": "2",
+      "volume": "sample",
+      "visibility": "PUBLIC",
+      "shelf": "To Read",
+      "revision": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "googlebookslibrary",
+    "operation": "remove",
+    "input": {
+      "resource": "2",
+      "volume": "sample",
+      "visibility": "PUBLIC",
+      "shelf": "To Read",
+      "revision": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "googlebookslibrary",
+    "operation": "remove",
+    "input": {
+      "resource": "2",
+      "volume": "sample",
+      "visibility": "PUBLIC",
+      "shelf": "To Read",
+      "revision": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "key": "synthetic"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "googlebookslibrary",
+    "operation": "remove",
+    "input": {
+      "resource": "2",
+      "volume": "sample"
+    },
+    "caller": "view",
+    "expect": "deny"
   }
 ]

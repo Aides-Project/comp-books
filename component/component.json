@@ -17,6 +17,16 @@
       "id": "openlibrary",
       "name": "Open Library",
       "entry": "connector/openlibrary.json"
+    },
+    {
+      "id": "googlebooks",
+      "name": "Google Books public search",
+      "entry": "connector/googlebooks.json"
+    },
+    {
+      "id": "googlebookslibrary",
+      "name": "Google Books personal shelves",
+      "entry": "connector/googlebookslibrary.json"
     }
   ],
   "views": [
@@ -34,6 +44,22 @@
       "entry": "views/openlibrary.json",
       "requires": [
         "connector:openlibrary"
+      ]
+    },
+    {
+      "id": "googlebooks",
+      "name": "Search Google Books",
+      "entry": "views/googlebooks.json",
+      "requires": [
+        "connector:googlebooks"
+      ]
+    },
+    {
+      "id": "googlebookslibrary",
+      "name": "My Library · Google Books",
+      "entry": "views/googlebookslibrary.json",
+      "requires": [
+        "connector:googlebookslibrary"
       ]
     }
   ],
