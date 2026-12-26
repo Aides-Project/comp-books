@@ -1,0 +1,61 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.openlibrary.name",
+  "accessibility": "@l10n:openlibrary.help",
+  "emptyState": "@l10n:openlibrary.empty",
+  "errorState": "@l10n:openlibrary.error",
+  "state": {"mode":"title", "query":"", "language":"", "publisher":"", "page":""},
+  "dataSources": [],
+  "actions": [{
+    "id": "lookup", "operation": "lookup", "name": "@l10n:openlibrary.lookup",
+    "input": {"mode":"$state.mode", "query":"$state.query", "language":"$state.language", "publisher":"$state.publisher", "page":"$state.page"}
+  }],
+  "layout": [
+    {"type":"binding", "title":"@l10n:connector.openlibrary.name"},
+    {"type":"text", "text":"@l10n:openlibrary.help"},
+    {
+      "type":"picker", "id":"mode", "title":"@l10n:openlibrary.mode",
+      "options":["title","author","isbn","editions","edition"],
+      "optionLabels":["@l10n:openlibrary.bytitle","@l10n:openlibrary.byauthor","@l10n:openlibrary.byisbn","@l10n:openlibrary.bywork","@l10n:openlibrary.byedition"]
+    },
+    {"type":"search", "id":"query", "title":"@l10n:openlibrary.query", "action":"lookup", "required":true},
+    {"type":"input", "id":"language", "title":"@l10n:openlibrary.languageFilter"},
+    {"type":"input", "id":"publisher", "title":"@l10n:openlibrary.publisherFilter"},
+    {"type":"input", "id":"page", "title":"@l10n:openlibrary.pageInput"},
+    {"type":"button", "action":"lookup", "title":"@l10n:openlibrary.lookup"},
+    {"type":"text", "text":"@l10n:openlibrary.editions"},
+    {
+      "type":"result", "action":"lookup", "itemsKey":"summary",
+      "fields":["status","page","next","total","checked","retryAfter"],
+      "columns":{
+        "status":{"label":"@l10n:openlibrary.status"},
+        "page":{"label":"@l10n:openlibrary.page"},
+        "next":{"label":"@l10n:openlibrary.next"},
+        "total":{"label":"@l10n:openlibrary.total"},
+        "checked":{"label":"@l10n:openlibrary.checked","format":"dateTime","timeZone":"local"},
+        "retryAfter":{"label":"@l10n:openlibrary.retryAfter"}
+      }
+    },
+    {
+      "type":"result", "action":"lookup", "itemsKey":"items",
+      "fields":["title","authors","work","firstYear","count","edition","editionTitle","editionName","language","publisher","published","isbn","updated","link"],
+      "columns":{
+        "title":{"label":"@l10n:openlibrary.title"},
+        "authors":{"label":"@l10n:openlibrary.authors"},
+        "work":{"label":"@l10n:openlibrary.work"},
+        "firstYear":{"label":"@l10n:openlibrary.firstYear"},
+        "count":{"label":"@l10n:openlibrary.count"},
+        "edition":{"label":"@l10n:openlibrary.edition"},
+        "editionTitle":{"label":"@l10n:openlibrary.editionTitle"},
+        "editionName":{"label":"@l10n:openlibrary.editionName"},
+        "language":{"label":"@l10n:openlibrary.language"},
+        "publisher":{"label":"@l10n:openlibrary.publisher"},
+        "published":{"label":"@l10n:openlibrary.published"},
+        "isbn":{"label":"@l10n:openlibrary.isbn"},
+        "updated":{"label":"@l10n:openlibrary.updated"},
+        "link":{"label":"@l10n:openlibrary.link"}
+      }
+    },
+    {"type":"text", "text":"@l10n:openlibrary.coverage"}
+  ]
+}

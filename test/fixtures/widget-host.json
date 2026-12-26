@@ -1,0 +1,7 @@
+{
+  "kind": "widget",
+  "connector": "shelf",
+  "page": "current",
+  "operation": "current",
+  "input": {}
+}
