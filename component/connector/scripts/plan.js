@@ -20,5 +20,14 @@ function main(input, sdk) {
     }
     return row
   })
-  return {items,total,revision,offset,days,more:offset+items.length<total}
+  const output = {items,total,revision,offset,days,more:offset+items.length<total}
+  // One composed character can contain many Unicode scalars. Check UTF-8
+  // bytes independently of schema character counts before returning it.
+  let bytes = 0
+  for (const char of JSON.stringify(output)) {
+    const cp = char.codePointAt(0)
+    bytes += cp <= 127 ? 1 : cp <= 2047 ? 2 : cp <= 65535 ? 3 : 4
+    if (bytes > 8192) throw Error('Narrow the title filter')
+  }
+  return output
 }

@@ -85,3 +85,9 @@ test('Only the plan is available to Agent, only current to Widget. No service or
     if(!effects.includes('read')) assert.deepEqual(availability,['view'])
   }
 })
+test('Projection enforces its UTF-8 byte limit even with very long composed clusters',()=>{
+  const unusual = {...book(),title:'a'+'\u0301'.repeat(4100)}
+  assert.throws(()=>plan({days:5},memory([unusual])),/Narrow/)
+  const rows = Array.from({length:4},(_,i)=>book({id:'b'+i,title:'图'.repeat(140),language:'语'.repeat(24),edition:'版'.repeat(60)}))
+  assert.ok(Buffer.byteLength(JSON.stringify(plan({days:5},memory(rows))))<8192)
+})
