@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "books",
+  "name": "books",
+  "version": "1.0.0",
+  "minAidesVersion": "0.5.0",
+  "description": "Look up book editions by ISBN and organize a reading shelf.",
+  "license": "MIT",
+  "skills": [
+    {
+      "id": "example",
+      "name": "Edit prose",
+      "entry": "skills/example/SKILL.md"
+    }
+  ]
+}
