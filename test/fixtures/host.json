@@ -1,0 +1,12 @@
+{
+  "kind": "view",
+  "connector": "shelf",
+  "page": "shelf",
+  "operation": "browse",
+  "input": {
+    "field": "title",
+    "stage": "all",
+    "search": "",
+    "page": 1
+  }
+}

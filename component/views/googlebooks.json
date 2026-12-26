@@ -1,0 +1,69 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.googlebooks.name",
+  "accessibility": "@l10n:googlebooks.help",
+  "emptyState": "@l10n:googlebooks.empty",
+  "errorState": "@l10n:googlebooks.error",
+  "state": {"query":"","language":"","start":"0"},
+  "dataSources": [],
+  "actions": [
+    {
+      "id": "search",
+      "operation": "search",
+      "name": "@l10n:googlebooks.search",
+      "input": {"query":"$state.query","language":"$state.language","start":"$state.start"}
+    }
+  ],
+  "layout": [
+    {"type":"binding","title":"@l10n:connector.googlebooks.name"},
+    {"type":"text","text":"@l10n:googlebooks.help"},
+    {"type":"search","id":"query","title":"@l10n:googlebooks.query","action":"search","required":true},
+    {"type":"input","id":"language","title":"@l10n:googlebooks.filter"},
+    {"type":"input","id":"start","title":"@l10n:googlebooks.offset"},
+    {"type":"button","action":"search","title":"@l10n:googlebooks.search"},
+    {
+      "type": "result",
+      "action": "search",
+      "itemsKey": "summary",
+      "fields": ["start","total","checked"],
+      "columns": {
+        "start": {"label":"@l10n:googlebooks.field.start"},
+        "total": {"label":"@l10n:googlebooks.field.total"},
+        "checked": {"label":"@l10n:googlebooks.field.checked","format":"dateTime","timeZone":"local"}
+      }
+    },
+    {
+      "type": "result",
+      "action": "search",
+      "itemsKey": "items",
+      "title": "@l10n:googlebooks.results",
+      "fields": [
+        "title",
+        "subtitle",
+        "authors",
+        "publisher",
+        "publishedDate",
+        "language",
+        "isbn10",
+        "isbn13",
+        "volume",
+        "country",
+        "link"
+      ],
+      "columns": {
+        "title": {"label":"@l10n:googlebooks.field.title"},
+        "subtitle": {"label":"@l10n:googlebooks.field.subtitle"},
+        "authors": {"label":"@l10n:googlebooks.field.authors"},
+        "publisher": {"label":"@l10n:googlebooks.field.publisher"},
+        "publishedDate": {"label":"@l10n:googlebooks.field.publishedDate"},
+        "language": {"label":"@l10n:googlebooks.field.language"},
+        "isbn10": {"label":"@l10n:googlebooks.field.isbn10"},
+        "isbn13": {"label":"@l10n:googlebooks.field.isbn13"},
+        "volume": {"label":"@l10n:googlebooks.field.volume"},
+        "country": {"label":"@l10n:googlebooks.field.country"},
+        "link": {"label":"@l10n:googlebooks.field.link"}
+      }
+    },
+    {"type":"text","text":"@l10n:googlebooks.guide"}
+  ]
+}

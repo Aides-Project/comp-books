@@ -1,0 +1,48 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:widget.current.name",
+  "size": "medium",
+  "target": "shelf",
+  "refresh": 300,
+  "emptyState": "@l10n:currentEmpty",
+  "errorState": "@l10n:currentError",
+  "dataSources": [
+    {
+      "id": "recent",
+      "operation": "current",
+      "input": {}
+    }
+  ],
+  "layout": [
+    {
+      "type": "list",
+      "source": "recent",
+      "fields": [
+        "title",
+        "language",
+        "progress",
+        "updated"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:title"
+        },
+        "language": {
+          "label": "@l10n:language"
+        },
+        "progress": {
+          "label": "@l10n:progress"
+        },
+        "updated": {
+          "label": "@l10n:updated",
+          "format": "dateTime",
+          "timeZone": "local"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": "@l10n:currentHelp"
+    }
+  ]
+}

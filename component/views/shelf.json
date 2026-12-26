@@ -1,0 +1,590 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.shelf.name",
+  "emptyState": "@l10n:empty",
+  "errorState": "@l10n:error",
+  "state": {
+    "field": "title",
+    "stage": "all",
+    "search": "",
+    "page": 1,
+    "title": "",
+    "author": "",
+    "language": "",
+    "edition": "",
+    "publisher": "",
+    "published": "",
+    "isbn": "",
+    "pages": 0,
+    "progress": 0,
+    "rating": 0,
+    "review": "",
+    "edit-title": "",
+    "edit-author": "",
+    "edit-language": "",
+    "edit-edition": "",
+    "edit-publisher": "",
+    "edit-published": "",
+    "edit-isbn": "",
+    "edit-pages": 0,
+    "edit-progress": 0,
+    "edit-rating": 0,
+    "edit-review": ""
+  },
+  "dataSources": [
+    {
+      "id": "rows",
+      "operation": "browse",
+      "input": {
+        "stage": "$state.stage",
+        "field": "$state.field",
+        "search": "$state.search",
+        "page": "$state.page"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "create",
+      "name": "@l10n:preview",
+      "operation": "review",
+      "input": {
+        "mode": "create",
+        "revision": "$data.rows.revision",
+        "id": "$new.id",
+        "title": "$state.title",
+        "author": "$state.author",
+        "language": "$state.language",
+        "edition": "$state.edition",
+        "publisher": "$state.publisher",
+        "published": "$state.published",
+        "isbn": "$state.isbn",
+        "pages": "$state.pages",
+        "progress": "$state.progress",
+        "rating": "$state.rating",
+        "review": "$state.review"
+      }
+    },
+    {
+      "id": "save-create",
+      "name": "@l10n:save",
+      "operation": "commit",
+      "input": {
+        "records": "$result.records",
+        "revision": "$result.revision"
+      }
+    },
+    {
+      "id": "update",
+      "name": "@l10n:edit",
+      "operation": "review",
+      "input": {
+        "mode": "update",
+        "revision": "$data.rows.revision",
+        "id": "$row.id",
+        "version": "$row.version",
+        "title": "$state.edit-title",
+        "author": "$state.edit-author",
+        "language": "$state.edit-language",
+        "edition": "$state.edit-edition",
+        "publisher": "$state.edit-publisher",
+        "published": "$state.edit-published",
+        "isbn": "$state.edit-isbn",
+        "pages": "$state.edit-pages",
+        "progress": "$state.edit-progress",
+        "rating": "$state.edit-rating",
+        "review": "$state.edit-review"
+      }
+    },
+    {
+      "id": "save-update",
+      "name": "@l10n:save",
+      "operation": "commit",
+      "input": {
+        "records": "$result.edits",
+        "revision": "$result.revision"
+      }
+    },
+    {
+      "name": "@l10n:remove",
+      "id": "delete",
+      "operation": "delete",
+      "input": {
+        "id": "$row.id",
+        "version": "$row.version",
+        "revision": "$data.rows.revision"
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "text",
+      "text": "@l10n:guide"
+    },
+    {
+      "type": "sheet",
+      "title": "@l10n:add",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:check"
+        },
+        {
+          "type": "input",
+          "title": "@l10n:title",
+          "id": "title",
+          "required": true
+        },
+        {
+          "type": "input",
+          "title": "@l10n:author",
+          "id": "author",
+          "required": false
+        },
+        {
+          "type": "input",
+          "title": "@l10n:language",
+          "id": "language",
+          "required": false
+        },
+        {
+          "type": "input",
+          "title": "@l10n:edition",
+          "id": "edition",
+          "required": false
+        },
+        {
+          "type": "input",
+          "title": "@l10n:publisher",
+          "id": "publisher",
+          "required": false
+        },
+        {
+          "type": "input",
+          "title": "@l10n:published",
+          "id": "published",
+          "required": false
+        },
+        {
+          "type": "input",
+          "title": "@l10n:isbn",
+          "id": "isbn",
+          "required": false
+        },
+        {
+          "type": "number",
+          "integer": true,
+          "title": "@l10n:pages",
+          "id": "pages",
+          "required": true
+        },
+        {
+          "type": "number",
+          "integer": true,
+          "title": "@l10n:progress",
+          "id": "progress",
+          "required": true
+        },
+        {
+          "type": "number",
+          "integer": true,
+          "title": "@l10n:rating",
+          "id": "rating",
+          "required": true
+        },
+        {
+          "type": "multiline",
+          "title": "@l10n:review",
+          "id": "review",
+          "required": false
+        },
+        {
+          "type": "button",
+          "title": "@l10n:preview",
+          "action": "create"
+        },
+        {
+          "type": "result",
+          "action": "create",
+          "itemsKey": "records",
+          "fields": [
+            "title",
+            "author",
+            "language",
+            "edition",
+            "publisher",
+            "published",
+            "isbn",
+            "pages",
+            "progress",
+            "rating",
+            "review"
+          ],
+          "columns": {
+            "title": {
+              "label": "@l10n:title"
+            },
+            "author": {
+              "label": "@l10n:author"
+            },
+            "language": {
+              "label": "@l10n:language"
+            },
+            "edition": {
+              "label": "@l10n:edition"
+            },
+            "publisher": {
+              "label": "@l10n:publisher"
+            },
+            "published": {
+              "label": "@l10n:published"
+            },
+            "isbn": {
+              "label": "@l10n:isbn"
+            },
+            "pages": {
+              "label": "@l10n:pages"
+            },
+            "progress": {
+              "label": "@l10n:progress"
+            },
+            "rating": {
+              "label": "@l10n:rating"
+            },
+            "review": {
+              "label": "@l10n:review"
+            }
+          }
+        },
+        {
+          "type": "button",
+          "title": "@l10n:save",
+          "action": "save-create"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "@l10n:hint"
+    },
+    {
+      "id": "stage",
+      "type": "picker",
+      "title": "@l10n:stage",
+      "options": [
+        "all",
+        "later",
+        "reading",
+        "finished"
+      ],
+      "optionLabels": [
+        "@l10n:all",
+        "@l10n:later",
+        "@l10n:reading",
+        "@l10n:finished"
+      ],
+      "required": true
+    },
+    {
+      "id": "field",
+      "type": "picker",
+      "title": "@l10n:field",
+      "options": [
+        "title",
+        "author",
+        "aliases",
+        "language",
+        "edition",
+        "publisher",
+        "published"
+      ],
+      "optionLabels": [
+        "@l10n:title",
+        "@l10n:author",
+        "@l10n:isbn",
+        "@l10n:language",
+        "@l10n:edition",
+        "@l10n:publisher",
+        "@l10n:published"
+      ],
+      "required": true
+    },
+    {
+      "type": "search",
+      "title": "@l10n:search",
+      "id": "search"
+    },
+    {
+      "type": "number",
+      "title": "@l10n:page",
+      "id": "page",
+      "required": true,
+      "integer": true
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "stat",
+          "title": "@l10n:count",
+          "source": "rows",
+          "fields": [
+            "total"
+          ],
+          "columns": {
+            "total": {
+              "label": "@l10n:count"
+            }
+          }
+        },
+        {
+          "type": "stat",
+          "title": "@l10n:page",
+          "source": "rows",
+          "fields": [
+            "page"
+          ],
+          "columns": {
+            "page": {
+              "label": "@l10n:page"
+            }
+          }
+        },
+        {
+          "type": "stat",
+          "title": "@l10n:pageCount",
+          "source": "rows",
+          "fields": [
+            "pages"
+          ],
+          "columns": {
+            "pages": {
+              "label": "@l10n:pageCount"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "title": "@l10n:shelf",
+      "source": "rows",
+      "fields": [
+        "title",
+        "language",
+        "edition",
+        "progress",
+        "author",
+        "isbn",
+        "publisher",
+        "published",
+        "pages",
+        "rating",
+        "review",
+        "updated"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:title"
+        },
+        "language": {
+          "label": "@l10n:language"
+        },
+        "edition": {
+          "label": "@l10n:edition"
+        },
+        "progress": {
+          "label": "@l10n:progress"
+        },
+        "author": {
+          "label": "@l10n:author",
+          "detail": true
+        },
+        "isbn": {
+          "label": "@l10n:isbn",
+          "detail": true
+        },
+        "publisher": {
+          "label": "@l10n:publisher",
+          "detail": true
+        },
+        "published": {
+          "label": "@l10n:published",
+          "detail": true
+        },
+        "pages": {
+          "label": "@l10n:pages",
+          "detail": true
+        },
+        "rating": {
+          "label": "@l10n:rating",
+          "detail": true
+        },
+        "review": {
+          "label": "@l10n:review",
+          "detail": true
+        },
+        "updated": {
+          "label": "@l10n:updated",
+          "format": "dateTime",
+          "timeZone": "local",
+          "detail": true
+        }
+      },
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:check"
+        },
+        {
+          "type": "input",
+          "title": "@l10n:title",
+          "id": "edit-title",
+          "initialField": "title",
+          "required": true
+        },
+        {
+          "type": "input",
+          "title": "@l10n:author",
+          "id": "edit-author",
+          "initialField": "author",
+          "required": false
+        },
+        {
+          "type": "input",
+          "title": "@l10n:language",
+          "id": "edit-language",
+          "initialField": "language",
+          "required": false
+        },
+        {
+          "type": "input",
+          "title": "@l10n:edition",
+          "id": "edit-edition",
+          "initialField": "edition",
+          "required": false
+        },
+        {
+          "type": "input",
+          "title": "@l10n:publisher",
+          "id": "edit-publisher",
+          "initialField": "publisher",
+          "required": false
+        },
+        {
+          "type": "input",
+          "title": "@l10n:published",
+          "id": "edit-published",
+          "initialField": "published",
+          "required": false
+        },
+        {
+          "type": "input",
+          "title": "@l10n:isbn",
+          "id": "edit-isbn",
+          "initialField": "isbn",
+          "required": false
+        },
+        {
+          "type": "number",
+          "integer": true,
+          "title": "@l10n:pages",
+          "id": "edit-pages",
+          "initialField": "pages",
+          "required": true
+        },
+        {
+          "type": "number",
+          "integer": true,
+          "title": "@l10n:progress",
+          "id": "edit-progress",
+          "initialField": "progress",
+          "required": true
+        },
+        {
+          "type": "number",
+          "integer": true,
+          "title": "@l10n:rating",
+          "id": "edit-rating",
+          "initialField": "rating",
+          "required": true
+        },
+        {
+          "type": "multiline",
+          "title": "@l10n:review",
+          "id": "edit-review",
+          "initialField": "review",
+          "required": false
+        },
+        {
+          "type": "button",
+          "title": "@l10n:edit",
+          "action": "update"
+        },
+        {
+          "type": "result",
+          "action": "update",
+          "itemsKey": "edits",
+          "fields": [
+            "title",
+            "author",
+            "language",
+            "edition",
+            "publisher",
+            "published",
+            "isbn",
+            "pages",
+            "progress",
+            "rating",
+            "review"
+          ],
+          "columns": {
+            "title": {
+              "label": "@l10n:title"
+            },
+            "author": {
+              "label": "@l10n:author"
+            },
+            "language": {
+              "label": "@l10n:language"
+            },
+            "edition": {
+              "label": "@l10n:edition"
+            },
+            "publisher": {
+              "label": "@l10n:publisher"
+            },
+            "published": {
+              "label": "@l10n:published"
+            },
+            "isbn": {
+              "label": "@l10n:isbn"
+            },
+            "pages": {
+              "label": "@l10n:pages"
+            },
+            "progress": {
+              "label": "@l10n:progress"
+            },
+            "rating": {
+              "label": "@l10n:rating"
+            },
+            "review": {
+              "label": "@l10n:review"
+            }
+          }
+        },
+        {
+          "type": "button",
+          "title": "@l10n:save",
+          "action": "save-update"
+        },
+        {
+          "type": "button",
+          "title": "@l10n:remove",
+          "action": "delete"
+        }
+      ]
+    }
+  ]
+}
