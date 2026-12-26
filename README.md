@@ -48,7 +48,7 @@ To stop access, disable operations or disconnect the account. Revoke the Google 
 
 ## Development
 
-Keep the [workflow pin](https://github.com/Aides-Project/components/tree/fb38dca1f923a86fb6eb452a2a873de701b58a26) unchanged until reviewed tools are publicly available. Use Node 24.12 or newer. For local testing, set AIDES_COMPONENT_CLI to the absolute candidate cli/index.mts path and AIDES_DEBUG_SERVER to a compatible debug binary. Use only isolated synthetic workspaces. Check [preview fixtures](test/fixtures/README.md) in both languages.
+Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in the [pinned tools checkout](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020). Use the CLI and SDK from that same revision. Set AIDES_DEBUG_SERVER to a compatible debug binary. Use only isolated synthetic workspaces. Check [preview fixtures](test/fixtures/README.md) in both languages.
 
 ~~~sh
 node "$AIDES_COMPONENT_CLI" inspect
