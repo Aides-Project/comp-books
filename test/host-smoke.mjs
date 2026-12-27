@@ -13,7 +13,7 @@ import fixture from './fixtures/host.json' with {type:'json'}
 
 const {AIDES_COMPONENT_CLI:cli,AIDES_DEBUG_SERVER:binary}=process.env
 assert.ok(isAbsolute(cli) && isAbsolute(binary))
-const {manageRequest}=await import(join(dirname(cli),'lib/isolated.mts'))
+const {manageRequest,planWidgetPlacement,checkWidgetPlacement}=await import(join(dirname(cli),'lib/isolated.mts'))
 const zip=process.argv[2]
 const verified=JSON.parse(execFileSync(process.execPath,[cli,'verify',zip,zip+'.sha256']))
 assert.equal(verified.id,'books')
@@ -32,7 +32,10 @@ async function request(path,body) {
   const response=await fetch('http://127.0.0.1:'+port+'/api/v1/'+path,{
     redirect:'error',signal:AbortSignal.timeout(10000),method:body?'POST':'GET',
     headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(body)})
-  if (response.status===409) throw Object.assign(Error('conflict'),{status:409})
+  if (response.status===403 || response.status===409) {
+    await response.body?.cancel()
+    throw Object.assign(Error([path,body?.action,body?.operation,response.status].join(' ')),{status:response.status})
+  }
   assert.ok(response.ok,[path,body?.action,body?.operation,response.status].join(' '))
   return response.json()
 }
@@ -58,18 +61,31 @@ try {
   const {dataset}=await edit('createDataset',{area,installation,entry:'shelf',name:'Synthetic books'})
   const bind=async(kind,extra,entry='shelf')=>{
     await edit('bind',{binding:{area,installation,entry,kind,enabled:true,...extra}})
-    const binding=(await catalog()).bindings.find(b=>b.kind===kind && b.entry===entry)
+    const snapshot=await catalog()
+    const binding=snapshot.bindings.find(b=>b.kind===kind && b.entry===entry)
     assert.ok(binding)
-    return binding
+    return {binding,snapshot}
   }
-  const grant=await bind('connector',{dataset,operations:['books','browse','commit','review','delete','current','plan']})
-  const surface=await bind('view',{connector:grant.id})
-  const widget=await bind('widget',{connector:grant.id},'current')
+  const {binding:grant}=await bind('connector',{dataset,operations:['books','browse','commit','review','delete','current','plan']})
+  const {binding:surface}=await bind('view',{connector:grant.id})
+  const {binding:widget,snapshot}=await bind('widget',{connector:grant.id},'current')
+  const widgetScope={area,binding:widget.id,version:widget.version,presentationVersion:4}
   const dashboard=async()=>{
-    const result=await call('invoke',{area,binding:widget.id,version:widget.version,presentationVersion:4,
+    const result=await call('invoke',{...widgetScope,
       operation:'current',input:{},readOnly:true,locale:'zh-Hans',timeZone:'UTC',requestID:randomUUID().toUpperCase()})
     assert.equal(result.status,'ok')
     return result.data.items
+  }
+  const needsPlacement=widget.widgetLayout?.hidden===true
+  if(needsPlacement) {
+    const placement=planWidgetPlacement(snapshot,widget,randomUUID().toUpperCase())
+    assert.ok(placement)
+    await assert.rejects(call('page',widgetScope),{status:403})
+    await assert.rejects(dashboard(),{status:403})
+    const receipt=await call('widgetLayout',placement)
+    checkWidgetPlacement(await catalog(),placement,receipt)
+    assert.equal((await call('page',widgetScope)).page.target,'shelf')
+    assert.deepEqual(await dashboard(),[])
   }
   const scope={area,binding:surface.id,version:surface.version,presentationVersion:4}
   const invoke=(operation,input,readOnly=false)=>call('invoke',{...scope,operation,input,readOnly,locale:'en',timeZone:'UTC',requestID:randomUUID().toUpperCase()})
@@ -129,7 +145,7 @@ try {
   assert.equal(final.installations.length,0)
   assert.ok(final.datasets.some(d=>d.id===dataset))
   console.log(JSON.stringify({sha256:verified.sha256,deniedUnchanged:true,created:true,isbn:true,
-    separateTranslations:true,staleBlocked:true,widget:true,filtered:true,edited:true,deleted:true,retained:true,uninstalled:true}))
+    separateTranslations:true,staleBlocked:true,widget:true,widgetPlaced:needsPlacement,filtered:true,edited:true,deleted:true,retained:true,uninstalled:true}))
 }finally{
   if(child.exitCode===null && child.signalCode===null)child.kill('SIGTERM')
   const timer=setTimeout(()=>child.kill('SIGKILL'),5000)
