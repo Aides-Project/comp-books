@@ -9,7 +9,7 @@ import chinese from '../component/locales/zh-Hans.json' with {type:'json'}
 
 test('Shelf, public search and remote changes stay in different grants and pages',()=>{
   assert.equal(pkg.id,'books')
-  assert.equal(pkg.minAidesVersion,'0.8.3')
+  assert.equal(pkg.minAidesVersion,'0.8.6')
   assert.deepEqual(pkg.connectors.map(c=>c.id),['shelf','openlibrary','googlebooks','googlebookslibrary'])
   for(const entry of pkg.views) {
     assert.deepEqual(entry.requires,['connector:'+entry.id])

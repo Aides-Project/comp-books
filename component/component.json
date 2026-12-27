@@ -3,7 +3,7 @@
   "id": "books",
   "name": "Books",
   "version": "1.0.0",
-  "minAidesVersion": "0.8.3",
+  "minAidesVersion": "0.8.6",
   "description": "Find editions, keep a personal shelf and plan what to read next.",
   "license": "MIT",
   "icon": "book",
@@ -11,22 +11,22 @@
     {
       "id": "shelf",
       "name": "Local shelf",
-      "entry": "connector/shelf.json"
+      "entry": "connectors/shelf.json"
     },
     {
       "id": "openlibrary",
       "name": "Open Library",
-      "entry": "connector/openlibrary.json"
+      "entry": "connectors/openlibrary.json"
     },
     {
       "id": "googlebooks",
       "name": "Google Books public search",
-      "entry": "connector/googlebooks.json"
+      "entry": "connectors/googlebooks.json"
     },
     {
       "id": "googlebookslibrary",
       "name": "Google Books personal shelves",
-      "entry": "connector/googlebookslibrary.json"
+      "entry": "connectors/googlebookslibrary.json"
     }
   ],
   "views": [

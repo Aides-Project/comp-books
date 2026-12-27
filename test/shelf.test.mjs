@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {test} from 'node:test'
-import shelf from '../component/connector/shelf.json' with {type:'json'}
+import shelf from '../component/connectors/shelf.json' with {type:'json'}
 
 function script(id) {
   const op = shelf.operations.find(o=>o.id===id)

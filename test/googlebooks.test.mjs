@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import search from '../component/connector/googlebooks.json' with {type:'json'}
-import library from '../component/connector/googlebookslibrary.json' with {type:'json'}
+import search from '../component/connectors/googlebooks.json' with {type:'json'}
+import library from '../component/connectors/googlebookslibrary.json' with {type:'json'}
 
 test('Google Books has separate public and private credentials and View-only operations', () => {
   for (const [id,c] of [['googlebooks',search],['googlebookslibrary',library]]) {

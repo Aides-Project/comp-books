@@ -30,7 +30,7 @@ Find a particular edition and keep a private reading shelf in an Aides Area. You
 
 ## Requirements
 
-Use Aides 0.8.3 or later with presentation 4, the component runner, service v1 and ecosystem services v2. Local reading records work without internet while the workspace host is reachable. External services require network access and approved host adapters. Their quotas and regional restrictions apply.
+Use Aides 0.8.6 or later with presentation 4, the component runner, service v1 and ecosystem services v2. Local reading records work without internet while the workspace host is reachable. External services require network access and approved host adapters. Their quotas and regional restrictions apply.
 
 Open Library is for interactive public lookup. This client limits requests to one per second per host and backs off on throttling. For regular use, the operator should register the application and configure an approved project contact in AIDES_OPENLIBRARY_CONTACT. See [usage and rate limits](https://openlibrary.org/developers/api).
 

@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import source from '../component/connector/openlibrary.json' with {type: 'json'}
+import source from '../component/connectors/openlibrary.json' with {type: 'json'}
 
 const [lookup] = source.operations
 test('Only an interactive, credential-free, human read can search Open Library', () => {

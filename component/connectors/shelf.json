@@ -224,7 +224,7 @@
       "name": "Filter my shelf",
       "execution": {
         "adapter": "javascript",
-        "script": "connector/scripts/browse.js",
+        "script": "connectors/scripts/browse.js",
         "reads": [
           "books"
         ]
@@ -424,7 +424,7 @@
       "name": "Review an edition",
       "execution": {
         "adapter": "javascript",
-        "script": "connector/scripts/review.js",
+        "script": "connectors/scripts/review.js",
         "reads": [
           "books"
         ]
@@ -990,7 +990,7 @@
       "name": "Show recent progress",
       "execution": {
         "adapter": "javascript",
-        "script": "connector/scripts/current.js",
+        "script": "connectors/scripts/current.js",
         "reads": [
           "books"
         ]
@@ -1057,7 +1057,7 @@
       "name": "Estimate reading pace",
       "execution": {
         "adapter": "javascript",
-        "script": "connector/scripts/plan.js",
+        "script": "connectors/scripts/plan.js",
         "reads": [
           "books"
         ]
