@@ -44,3 +44,24 @@ test('Both languages explain the distribution gate and privacy consequences',()=
   assert.match(english['googlebookslibrary.notice'],/public/)
   assert.match(chinese['googlebookslibrary.notice'],/公开/)
 })
+
+test('Now reading previews one to three in-progress titles without a live shelf',()=>{
+  const {version,variants,sample}=widget.widgetPresentation
+  assert.equal(widget.size,'medium')
+  assert.equal(version,1)
+  assert.deepEqual(variants,{small:{maxRows:1},medium:{maxRows:2},large:{maxRows:3}})
+  assert.equal(sample.rows.length,3)
+  for(const dictionary of [english,chinese]) {
+    const titles=new Set()
+    for(const row of sample.rows) {
+      assert.deepEqual(Object.keys(row).sort(),['detail','title','value'])
+      for(const ref of Object.values(row)) assert.match(ref,/^@l10n:widget\.current\.sample\./)
+      const title=dictionary[row.title.slice(6)]
+      assert.ok(title?.trim())
+      titles.add(title)
+      assert.match(dictionary[row.value.slice(6)],/^[1-9][0-9]?%$/)
+      assert.match(dictionary[row.detail.slice(6)],/\d\d:\d\d$/)
+    }
+    assert.equal(titles.size,3)
+  }
+})

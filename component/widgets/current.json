@@ -2,6 +2,39 @@
   "presentationVersion": 4,
   "title": "@l10n:widget.current.name",
   "size": "medium",
+  "widgetPresentation": {
+    "version": 1,
+    "variants": {
+      "small": {
+        "maxRows": 1
+      },
+      "medium": {
+        "maxRows": 2
+      },
+      "large": {
+        "maxRows": 3
+      }
+    },
+    "sample": {
+      "rows": [
+        {
+          "title": "@l10n:widget.current.sample.lantern.title",
+          "value": "@l10n:widget.current.sample.lantern.value",
+          "detail": "@l10n:widget.current.sample.lantern.detail"
+        },
+        {
+          "title": "@l10n:widget.current.sample.tides.title",
+          "value": "@l10n:widget.current.sample.tides.value",
+          "detail": "@l10n:widget.current.sample.tides.detail"
+        },
+        {
+          "title": "@l10n:widget.current.sample.orchard.title",
+          "value": "@l10n:widget.current.sample.orchard.value",
+          "detail": "@l10n:widget.current.sample.orchard.detail"
+        }
+      ]
+    }
+  },
   "target": "shelf",
   "refresh": 300,
   "emptyState": "@l10n:currentEmpty",

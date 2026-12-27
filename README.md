@@ -18,7 +18,7 @@ Find a particular edition and keep a private reading shelf in an Aides Area. You
 2. Enter a whole percentage. Zero means to read, 1–99 means reading and 100 means finished. Choose **Check this edition**, verify the details, then **Save to local shelf**. Approve the displayed change and check the saved row.
 3. To update progress, choose the edition, change its fields and review the changes before saving. A local deletion also removes the selected short review. For a conflict, refresh and compare the current row to your draft. After a timeout check the receipt and shelf before trying again.
 4. Choose a search field and a progress filter, enter a term and press Return or Reload. Results show ten editions at a time. Return to page 1 after changing the filters. A valid ISBN-10 becomes ISBN-13 and remains searchable in both forms. Matching numbers share one record. A checksum cannot prove the edition. Keep translations separate.
-5. Add **Now reading** to the dashboard if desired. To use Chat, follow the local model permissions below.
+5. Preview **Now reading** in **Edit widgets** using fictional books. The preview never reads your shelf. Add it to see your most recently edited title and progress in the small size, up to two titles in medium (default), or three in large. To use Chat, follow the local model permissions below.
 
 ## Examples
 

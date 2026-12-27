@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### Improved
+
+- Preview Now reading offline with fictional books and choose a size for one, two or three titles.
+
+### Upgrade
+
+- Requires Aides 0.8.6 or later. Existing shelves and permissions stay unchanged.
+
 ## 1.0.0
 
 ### Added

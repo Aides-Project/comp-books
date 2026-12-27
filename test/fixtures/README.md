@@ -4,6 +4,9 @@ Set AIDES_DESKTOP to an absolute path to an isolated debug AidesDesktop. Run
 `node "$AIDES_COMPONENT_CLI" preview component views/shelf.json normal test/fixtures/shelf.json en`.
 Repeat each page in English and zh-Hans with normal, empty, error and denied states.
 Use `-` instead of a fixture for the latter three states.
+For Now reading append `--size small`, `--size medium` or `--size large`.
+Also try normal without a fixture to check the built-in fictional shelf at each size
+(one, two or three titles respectively).
 
 | Entry | Normal fixture | Expected content |
 | --- | --- | --- |
